@@ -1,6 +1,7 @@
 package com.okto.jalokduitnow.event;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
@@ -21,12 +22,15 @@ public final class GameEventBus {
 
     /** @return a handle that removes the listener when run */
     public <E extends GameEvent> Runnable subscribe(Class<E> type, Consumer<? super E> listener) {
+        Objects.requireNonNull(type, "Jenis event wajib diisi");
+        Objects.requireNonNull(listener, "Listener wajib diisi");
         Subscription<E> s = new Subscription<>(type, listener);
         subscriptions.add(s);
         return () -> subscriptions.remove(s);
     }
 
     public void publish(GameEvent event) {
+        Objects.requireNonNull(event, "Event wajib diisi");
         for (Subscription<?> s : subscriptions) {
             if (!s.type().isInstance(event)) continue;
             try {
