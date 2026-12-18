@@ -38,7 +38,10 @@ public class BudgetThresholdReminder extends Reminder {
     public boolean shouldFire(ReminderContext context, Clock clock) {
         if (!isEnabled()) return false;
         long spent = spentThisMonth(context, clock);
-        boolean reached = spent * 100 >= monthlyBudget * percent;
+        // Compare against a rounded-up threshold instead of multiplying large money values.
+        long threshold = (monthlyBudget / 100) * percent
+                + ((monthlyBudget % 100) * percent + 99) / 100;
+        boolean reached = spent >= threshold;
         boolean stillBelowBudget = spent < monthlyBudget;
         return reached && (!capsAtBudget || stillBelowBudget);
     }

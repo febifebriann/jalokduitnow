@@ -11,6 +11,7 @@ public final class AchievementCatalog {
                 new StreakAchievement(7, "Seminggu Konsisten"),
                 new StreakAchievement(14, "Dua Minggu Rajin"),
                 new StreakAchievement(30, "Sebulan Penuh"),
+                new StreakAchievement(60, "Dua Bulan Konsisten"),
                 new BudgetAchievement(),
                 new SavingsAchievement(50, "Setengah Jalan", "star"),
                 new SavingsAchievement(100, "Target Tercapai", "trophy"),

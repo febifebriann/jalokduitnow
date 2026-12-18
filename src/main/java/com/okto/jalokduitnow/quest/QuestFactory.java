@@ -47,6 +47,19 @@ public class QuestFactory {
         savingsQuest(period, categories, goals, reward, week).ifPresent(quests::add);
         choiceQuest(period, schema, reward, week).ifPresent(quests::add);
 
+        if (quests.size() > MAX_QUESTS) {
+            // Keep the optional Choice quest in the five-slot list by dropping the last budget quest.
+            int lastBudget = -1;
+            for (int i = quests.size() - 1; i >= 0; i--) {
+                if (quests.get(i) instanceof CategoryBudgetQuest) {
+                    lastBudget = i;
+                    break;
+                }
+            }
+            if (lastBudget >= 0 && quests.stream().anyMatch(ChoiceShareQuest.class::isInstance)) {
+                quests.remove(lastBudget);
+            }
+        }
         return quests.size() > MAX_QUESTS ? new ArrayList<>(quests.subList(0, MAX_QUESTS)) : quests;
     }
 
